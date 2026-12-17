@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Depression Risk Estimator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.85;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #667eea;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 6px;
+        }
+
+        select, input {
+            padding: 10px 14px;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #333;
+            background: #fafafa;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        select:focus, input:focus {
+            border-color: #667eea;
+            background: white;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 25px;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .result.high {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+
+        .result.low {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+        }
+
+        .result h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .result .probability {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+
+        .result .emoji {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .disclaimer {
+            margin-top: 20px;
+            padding: 12px 16px;
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Student Depression Risk Estimator</h1>
+            <p>Enter your details below to receive an estimated depression risk assessment based on academic stress indicators</p>
+        </div>
+
+        <div class="card">
+            <span class="badge">Final Year Project — Ohaji Judith</span>
+
+            <form action="/predict" method="POST">
+
+                <div class="section-title">Personal Information</div>
+                <div class="grid">
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select name="gender">
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" name="age" min="17" max="40" value="20">
+                    </div>
+                </div>
+
+                <div class="section-title">Academic Factors</div>
+                <div class="grid">
+                    <div class="form-group">
+                        <label>Academic Pressure (1=Low, 5=High)</label>
+                        <select name="academic_pressure">
+                            <option value="1">1 — Very Low</option>
+                            <option value="2">2 — Low</option>
+                            <option value="3">3 — Moderate</option>
+                            <option value="4">4 — High</option>
+                            <option value="5">5 — Very High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Study Satisfaction (1=Low, 5=High)</label>
+                        <select name="study_satisfaction">
+                            <option value="1">1 — Very Unsatisfied</option>
+                            <option value="2">2 — Unsatisfied</option>
+                            <option value="3">3 — Neutral</option>
+                            <option value="4">4 — Satisfied</option>
+                            <option value="5">5 — Very Satisfied</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Study Hours per Day</label>
+                        <input type="number" name="study_hours" min="0" max="24" value="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Financial Stress (1=Low, 5=High)</label>
+                        <select name="financial_stress">
+                            <option value="1">1 — Very Low</option>
+                            <option value="2">2 — Low</option>
+                            <option value="3">3 — Moderate</option>
+                            <option value="4">4 — High</option>
+                            <option value="5">5 — Very High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section-title">Lifestyle Factors</div>
+                <div class="grid">
+                    <div class="form-group">
+                        <label>Sleep Duration</label>
+                        <select name="sleep_duration">
+                            <option value="1">Less than 5 hours</option>
+                            <option value="2">5–6 hours</option>
+                            <option value="3">7–8 hours</option>
+                            <option value="4">More than 8 hours</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Dietary Habits</label>
+                        <select name="dietary_habits">
+                            <option value="1">Unhealthy</option>
+                            <option value="2">Moderate</option>
+                            <option value="3">Healthy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section-title">Health Background</div>
+                <div class="grid">
+                    <div class="form-group">
+                        <label>History of Suicidal Thoughts</label>
+                        <select name="suicidal_thoughts">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Family History of Mental Illness</label>
+                        <select name="family_history">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Analyse My Depression Risk →</button>
+            </form>
+
+            {% if result %}
+            <div class="result {{ color }}">
+                <div class="emoji">{{ '⚠️' if color == 'high' else '✅' }}</div>
+                <h2>{{ result }}</h2>
+                <div class="probability">Risk Probability: {{ probability }}%</div>
+            </div>
+            {% endif %}
+
+            <div class="disclaimer">
+                ⚠️ <strong>Important:</strong> This tool is for research and educational purposes only. It does not provide a clinical diagnosis. If you are struggling with your mental health, please speak to a professional.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
