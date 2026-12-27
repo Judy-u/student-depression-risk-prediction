@@ -1,38 +1,39 @@
 # Predicting Student Depression Risk with Machine Learning
 
-My BSc Computer Science thesis (AHE Łódź, 2026). The project predicts whether a student is at risk of depression from academic stress and lifestyle factors, and serves the model in a simple Flask web app.
+**Try the live app: https://student-risk-checker.streamlit.app**
+
+My BSc Computer Science thesis (AHE Łódź, 2026), extended into a live web app. A model estimates a student's risk of depression from study pressure, sleep, money stress and daily habits.
 
 ## Results
-Tested on 101 students held back from training (20% of the data).
+I tested Logistic Regression with 5-fold cross-validation, so every student was used for testing once.
 
-| Model | Accuracy | F1 score |
-|---|---|---|
-| **Logistic Regression** | **97.03%** | **97.25%** |
-| Random Forest | 94.06% | 94.64% |
+| Model | Average accuracy |
+|---|---|
+| With the suicidal thoughts question | 97.8% |
+| **Without it (used in the live app)** | **79.3%** |
 
-Logistic Regression caught every student with depression in the test set (recall 1.00) with 0.95 precision.
+**What I learned:** the high score relied heavily on one question, about suicidal thoughts, which is closely tied to depression itself. The live app leaves that question out. The score is lower, but it shows what can be predicted from study and daily life.
 
-![Confusion matrix](data/confusion_matrix.png)
+In the original thesis I used one test group of 101 students. Logistic Regression scored 97.03% and Random Forest scored 94.06%, both with the suicidal thoughts question included.
 
-![Feature importance](data/feature_importance.png)
+## Limits
+- The data is one dataset of 502 students, so the model has not been tested on new groups.
+- This is a student project, not a medical or diagnostic tool.
 
 ## Data
-[Kaggle Student Depression Dataset](https://www.kaggle.com/), 502 students, 10 features: gender, age, academic pressure, study satisfaction, sleep duration, dietary habits, suicidal thoughts, study hours, financial stress and family history of mental illness. The classes are balanced (252 with depression, 250 without).
+Student Depression Dataset from Kaggle: 502 students, 10 questions, with almost equal numbers with and without depression (252 and 250).
 
 ## What's in this repo
-- `notebooks/01_data_exploration.ipynb`: data checks, charts, cleaning, model training and evaluation
-- `app/`: the Flask web app (`app.py` and the `templates/index.html` form)
-- `data/`: the dataset, saved models (`depression_model.pkl` is the Logistic Regression used by the app) and charts
-- `requirements.txt`: Python packages needed
+- `student-risk-app/`: the live Streamlit app and its model
+- `notebooks/`: data checks, charts, training and testing
+- `app/`: the first version of the app, built with Flask for the thesis
+- `data/`: the dataset, thesis models and charts
 
-## How to run the app
+## Run the app on your computer
 ```bash
-pip install -r requirements.txt
-python app/app.py
+pip install -r student-risk-app/requirements.txt
+streamlit run student-risk-app/app.py
 ```
-Then open http://127.0.0.1:5000 in your browser.
 
 ## Tools
-Python, Pandas, NumPy, scikit-learn, Matplotlib, Seaborn, Flask
-
-*This is a research project, not a medical or diagnostic tool.*
+Python, Pandas, scikit-learn, Streamlit, Flask, Matplotlib, Seaborn
